@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memóriajáték - KliensOldProg beadandó</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="fejlec">
+            <h1>&#129504; Memóriajáték &#x1F9E0;</h1>
+            <div class="stat">
+                <div class="stat-adat">
+                    <div class="stat-tipus">Lépések</div>
+                    <div class="stat-ertek" id="lepesek">0</div>
+                </div>
+                <div class="stat-adat">
+                    <div class="stat-tipus">Idő</div>
+                    <div class="stat-ertek" id="elteltIdo">0:00</div>
+                </div>
+                <div class="stat-adat">
+                    <div class="stat-tipus">Találat</div>
+                    <div class="stat-ertek" id="talalatok">0/12</div>
+                </div>
+            </div>
+            <div class="beallitasok">
+                <!--
+                Data-attirbútum beállítása (javascriptben az objektum.dataset.köőjel_utáni_név szintaxissal kiovasható az értéke - string-et ad vissza).
+                https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Use_data_attributes
+                -->
+                <div class="beallitas-csoport">
+                    <p>Válassz nehézséget!</p>
+                    <button type="button" class="valaszto-gomb nehezseg-gomb aktiv" data-kartyakszama="24">Könnyű (24 kártya)</button>
+                    <button type="button" class="valaszto-gomb nehezseg-gomb" data-kartyakszama="48">Közepes (48 kártya)</button>
+                    <button type="button" class="valaszto-gomb nehezseg-gomb" data-kartyakszama="72">Nehéz (72 kártya)</button>
+                </div>
+                <div class="beallitas-csoport">
+                    <p>Válassz Emoji-kat a kártyákhoz!</p>
+                    <button type="button" class="valaszto-gomb emojiKategoria-gomb aktiv" data-kategoria="smiley">😀 Smiley</button>
+                    <button type="button" class="valaszto-gomb emojiKategoria-gomb" data-kategoria="etel">🍔 Étel-ital</button>
+                    <button type="button" class="valaszto-gomb emojiKategoria-gomb" data-kategoria="allat">🐶 Állatok</button>
+                    <button type="button" class="valaszto-gomb emojiKategoria-gomb" data-kategoria="kozlekedes">🚀 Közlekedés</button>
+                </div>
+                <p class="beallitas-uzenet" id="beallitasUzenet"><br></p>
+            </div>
+            <div class="vezerles">
+                <button type="button" class="btn btnUjJatek">&#8635; ÚJ JÁTÉK</button>
+            </div>
+        </div>
+        
+        <div class="jatek-ter" id="jatekTer">
+            <!-- Memóriakártyák helye -->
+            <!-- teszt: megjelenítés CSS-beállítások megírásához 
+            <div class="kartya">
+                <div class="kartya-elolap">&#9733;</div>
+                <div class="kartya-hatlap">&#x1F601;</div>
+            </div>
+            <div class="kartya felforditott">
+                <div class="kartya-elolap">&#9733;</div>
+                <div class="kartya-hatlap">&#x1F604;</div>
+            </div>
+            -->
+        </div>
+
+        <div class="modal" id="nyertelModal">
+            <div class="modal-tartalom">
+                <h2>Gratulálok, nyertél!</h2>
+                <p>
+                    Lépések: <span id="osszesLepesek"></span>
+                    <br>
+                    Idő: <span id="osszesIdo"></span>
+                    <br>
+                    Szeretnél még egy kört játszani?
+                </p>
+                <div class="beallitas-csoport">
+                    <p>Válassz nehézséget!</p>
+                    <button type="button" class="valaszto-gomb nehezseg-gomb aktiv" data-kartyakszama="24">Könnyű (24 kártya)</button>
+                    <button type="button" class="valaszto-gomb nehezseg-gomb" data-kartyakszama="48">Közepes (48 kártya)</button>
+                    <button type="button" class="valaszto-gomb nehezseg-gomb" data-kartyakszama="72">Nehéz (72 kártya)</button>
+                </div>
+                <div class="beallitas-csoport">
+                    <p>Válassz Emoji-kat a kártyákhoz!</p>
+                    <button type="button" class="valaszto-gomb emojiKategoria-gomb aktiv" data-kategoria="smiley">😀 Smiley</button>
+                    <button type="button" class="valaszto-gomb emojiKategoria-gomb" data-kategoria="etel">🍔 Étel-ital</button>
+                    <button type="button" class="valaszto-gomb emojiKategoria-gomb" data-kategoria="allat">🐶 Állatok</button>
+                    <button type="button" class="valaszto-gomb emojiKategoria-gomb" data-kategoria="kozlekedes">🚀 Közlekedés</button>
+                </div>
+                <button type="button" class="btn btnUjJatek">&#8635; ÚJ JÁTÉK</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
